@@ -1,0 +1,609 @@
+/*
+ * Readability overrides
+ *
+ * The original visual system used 7–11px text in several operational views.
+ * Keep its spacing and hierarchy, but use a humane floor for labels and body
+ * copy. This file intentionally loads after globals.css.
+ */
+
+:root {
+  --readable-caption: 0.75rem;
+  --readable-small: 0.8125rem;
+  --readable-body: 0.9375rem;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.vista-execution-flow {
+  margin: 22px 0;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.execution-stages {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.execution-stages > span {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: var(--readable-caption);
+  font-weight: 700;
+}
+
+.execution-stages > span i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--muted);
+  font-style: normal;
+}
+
+.execution-stages > span.done {
+  color: var(--ink);
+}
+
+.execution-stages > span.done i {
+  border-color: var(--green-dark);
+  background: var(--green);
+  color: var(--ink);
+}
+
+.vista-execution-flow > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.vista-execution-flow > p em {
+  color: var(--green-dark);
+  font-style: normal;
+  font-weight: 750;
+}
+
+:where(.site-shell, .vista-detail-page) :where(
+  p,
+  li,
+  label,
+  input,
+  select,
+  textarea,
+  button,
+  a
+) {
+  line-height: 1.45;
+}
+
+/* Navigation and account controls */
+.public-nav a,
+.text-button,
+.small-button,
+.header-signout,
+.account-chip b,
+.account-chip small,
+.footer-links a {
+  font-size: var(--readable-small);
+}
+
+/* Eyebrows, field labels, badges and table captions */
+.overline,
+.welcome-tag,
+.section-heading > span,
+.panel header span,
+.metric-card > span,
+.metric-card > small,
+.field > span,
+.field > span small,
+.status,
+.status-key,
+.account-type span,
+.computer-list small,
+.detail-kicker,
+.manifest-chip span,
+.manifest-chip b,
+.progress-copy > span,
+.progress-estimates span,
+.vwu-stat-card span,
+.vwu-table th,
+.attempt-list header,
+.verification-card > span,
+.model-summary dt,
+.code-preview > span,
+.secret-box small,
+.execution-stage span,
+.execution-stage small {
+  font-size: var(--readable-caption);
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+}
+
+/* Operational and supporting copy */
+.dashboard-heading > div > p,
+.panel > p,
+.work-main span,
+.work-cost span,
+.computer-list article > div > span,
+.checklist p,
+.settings-card p,
+.setting-row span,
+.empty-state p,
+.explainer-banner p,
+.host-comfort p,
+.restricted-card p,
+.modal-header p,
+.soon-card p,
+.auth-title p,
+.terms span,
+.auth-switch,
+.secret-box p,
+.progress-copy p,
+.model-summary dd,
+.verification-card p,
+.attempt-list li,
+.execution-stage p,
+.vista-execution-flow p {
+  font-size: var(--readable-body);
+  line-height: 1.55;
+}
+
+/* Interactive text should never require squinting. */
+.primary-button,
+.secondary-button,
+.panel-button,
+.danger-link,
+.forgot,
+.field input,
+.field select,
+.field textarea,
+.modal input,
+.modal select,
+.modal textarea {
+  font-size: 0.875rem;
+}
+
+.field input,
+.field select,
+.field textarea,
+.modal input,
+.modal select,
+.modal textarea {
+  min-height: 44px;
+}
+
+.work-main b,
+.work-cost b,
+.computer-list b,
+.setting-row b,
+.progress-estimates b,
+.vwu-table td,
+.attempt-list b,
+.verification-card b {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.code-preview code,
+.secret-box code,
+.manifest-chip code,
+.vwu-table code,
+.provider-command pre {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.toast {
+  font-size: 0.875rem;
+}
+
+/* Catch semantic compact text across landing, onboarding, and detail pages. */
+.site-shell small,
+.site-shell dt,
+.site-shell dd,
+.site-shell code,
+.vista-detail-page small,
+.vista-detail-page dt,
+.vista-detail-page dd,
+.vista-detail-page code {
+  font-size: var(--readable-small);
+  line-height: 1.5;
+}
+
+.site-shell button,
+.vista-detail-page button {
+  font-size: 0.875rem;
+}
+
+.hero-proof p,
+.trust-bar span,
+.price-line span,
+.price-line b,
+.proof-caveat,
+.footer p,
+.modal > header p,
+.setup-step p,
+.command-box p,
+.onboarding-alert p,
+.onboarding-boundary p,
+.release-unavailable p,
+.pairing-success p,
+.provider-explain > p,
+.install-card > p,
+.analysis-head p,
+.benchmark-preview > p,
+.preferences-preview > p,
+.ready-step > p,
+.vista-step-heading p,
+.setting-explainer p,
+.honest-proof p,
+.vista-job-hero p,
+.completion-band p,
+.vista-page-error p {
+  font-size: var(--readable-body);
+  line-height: 1.55;
+}
+
+.pill,
+.board-head small,
+.board-foot,
+.role-card > span,
+.cta-band span,
+.proof-wheel > span,
+.assurance-tags span,
+.certificate-list article > div:nth-child(2) span,
+.certificate-list small,
+.role-mismatch > span,
+.restricted-card > span,
+.modal > header > span,
+.estimate span,
+.setup-step > b,
+.onboarding-heading > span,
+.onboarding-card > span,
+.release-selectors label,
+.release-architecture span,
+.pairing-review label,
+.install-card summary,
+.vista-steps button span,
+.vista-step-heading > span,
+.vista-wizard-actions > span,
+.provider-actions > span,
+.workload-option em,
+.vista-field > span,
+.quiet-link,
+.model-card span,
+.schema-example > span,
+.advanced-settings summary,
+.advanced-diagnostics summary,
+.resource-cards span,
+.assurance-card em,
+.review-title span,
+.review-confirm,
+.provider-stepper button,
+.install-card > span,
+.platform-tabs button,
+.health-error-example span,
+.ready-what-next > span,
+.detail-breadcrumb,
+.detail-card > header span,
+.detail-card > header small,
+.vwu-table-head span,
+.audit-summary span,
+.verification-card > small,
+.empty-detail,
+.node-availability > span,
+.node-availability > small,
+.saved-label,
+.node-removal-pending > span,
+.node-danger-zone > div > span,
+.node-removal-pending dt {
+  font-size: var(--readable-caption);
+  line-height: 1.45;
+}
+
+.workload-option small,
+.upload-zone p,
+.schema-example p,
+.setting-explainer p,
+.assurance-card li,
+.honest-proof b,
+.vista-error b,
+.vista-error span,
+.comfort-grid b,
+.comfort-grid span,
+.provider-note b,
+.provider-note p,
+.analysis-fields span,
+.small-caveat,
+.benchmark-bars span,
+.benchmark-bars em,
+.health-list b,
+.health-list span,
+.health-error-example b,
+.health-error-example p,
+.preferences-preview dt,
+.preferences-preview dd,
+.credential-warning b,
+.credential-warning span,
+.ready-what-next ol,
+.vwu-row b,
+.vwu-row small,
+.verification-card li b,
+.verification-card li span,
+.audit-summary b,
+.model-summary code,
+.attempt-list b,
+.attempt-list small,
+.node-health-list b,
+.node-health-list span,
+.cache-item b,
+.cache-item small,
+.cache-item code,
+.release-architecture b,
+.release-verified b,
+.release-verified span,
+.release-evidence a,
+.release-trust-note,
+.node-removal-pending dd,
+.node-danger-zone form > label {
+  font-size: var(--readable-small);
+  line-height: 1.5;
+}
+
+.release-architecture {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9f7;
+}
+
+.release-architecture span {
+  font-weight: 800;
+}
+
+.release-verified {
+  display: grid;
+  gap: 3px;
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid #b9d7c2;
+  border-radius: 10px;
+  background: #edf8f0;
+}
+
+.release-verified b {
+  color: #276a3a;
+}
+
+.release-verified span {
+  color: var(--muted);
+}
+
+.release-details .release-hash {
+  display: grid;
+  gap: 6px;
+}
+
+.release-hash dd,
+.release-hash code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.release-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 14px 0;
+}
+
+.release-evidence a {
+  color: #315f49;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.release-trust-note {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 3px solid #d19c49;
+  background: #fff8e9;
+  color: #655941;
+}
+
+.release-unavailable + .release-verified {
+  margin-top: 14px;
+}
+
+.status-removing i {
+  background: #d97757;
+}
+
+.computer-visual i.removing {
+  background: #d97757;
+}
+
+.node-removal-pending {
+  margin: 16px 0;
+  padding: 24px 26px;
+  border: 1px solid #e8c5b4;
+  border-radius: 16px;
+  background: #fff6f1;
+}
+
+.node-removal-pending > span,
+.node-danger-zone > div > span {
+  display: block;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  color: #a9553f;
+}
+
+.node-removal-pending h2,
+.node-danger-zone h2 {
+  margin: 7px 0;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.node-removal-pending p,
+.node-danger-zone p {
+  max-width: 780px;
+  color: var(--muted);
+  font-size: var(--readable-body);
+  line-height: 1.65;
+}
+
+.node-removal-pending dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.node-removal-pending dl div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #ecd8cf;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.node-removal-pending dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.node-danger-zone {
+  max-width: 1220px;
+  margin: 16px auto 0;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid #e7c8c1;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.node-danger-zone > div {
+  max-width: 760px;
+}
+
+.node-danger-zone form {
+  width: min(410px, 100%);
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #ecd7d2;
+  border-radius: 12px;
+  background: #fff8f6;
+}
+
+.node-danger-zone form > label {
+  color: #6e5049;
+}
+
+.node-danger-zone form > input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d9b8b0;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.node-danger-zone form > div:not(.vista-error) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.danger-button {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid #a84f43;
+  border-radius: 9px;
+  background: #b85a4d;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.node-removed-confirmation > span {
+  background: #e1f2e5;
+  color: #2f7942;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --readable-caption: 0.75rem;
+    --readable-small: 0.875rem;
+    --readable-body: 1rem;
+  }
+
+  .public-nav a,
+  .header-signout,
+  .primary-button,
+  .secondary-button,
+  .panel-button {
+    font-size: 0.875rem;
+  }
+
+  .code-preview {
+    overflow-x: auto;
+  }
+
+  .code-preview code {
+    min-width: max-content;
+  }
+
+  .execution-stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .node-removal-pending dl {
+    grid-template-columns: 1fr;
+  }
+
+  .node-danger-zone {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .node-danger-zone form {
+    width: 100%;
+  }
+}

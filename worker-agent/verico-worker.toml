@@ -1,0 +1,32 @@
+api_url = "http://127.0.0.1:5173"
+state_dir = "~/.verico"
+region = "us-west"
+node_name = "My shared computer"
+poll_seconds = 5
+gpu_index = 0
+max_job_seconds = 3600
+
+# Every control below is honored by both the worker and coordinator.
+available = true
+maximum_vram_mb = 0 # 0 means all detected VRAM; set a real cap to reserve some.
+minimum_rate_usd_per_hour = 0.25
+maximum_download_gb = 20
+cache_limit_gb = 50
+
+[schedule]
+timezone = "America/Los_Angeles"
+# Days use 0=Monday through 6=Sunday. An empty list means any time.
+windows = []
+# Example:
+# windows = [
+#   { days = [0, 1, 2, 3, 4], start = "18:00", end = "23:30" },
+#   { days = [5, 6], start = "09:00", end = "22:00" },
+# ]
+
+# These legacy allowlists remain accepted by the configuration parser so an
+# existing Verico v0.3 installation can upgrade without losing its settings.
+# VISTA text generation uses the fixed first-party runner and immutable model
+# snapshots, not requester-provided shell commands.
+[runtime_images]
+
+[model_paths]

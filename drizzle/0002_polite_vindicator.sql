@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `leases_one_active_node_uq` ON `leases` (`node_id`) WHERE "leases"."status" = 'active';

@@ -1,0 +1,53 @@
+{
+  "name": "verico",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "bash scripts/install-ci.sh",
+    "dev": "vite",
+    "dev:local": "vite",
+    "build": "node scripts/build-verified.mjs",
+    "start": "vinext start",
+    "test": "npm run build && npm run typecheck && node --test tests/rendered-html.test.mjs && node --import tsx --test tests/auth-state.test.ts tests/auth-api.test.ts tests/pomc.test.ts tests/vista.test.ts tests/workloads.test.ts tests/onboarding.test.ts tests/node-lifecycle-api.test.ts tests/node-runtime.test.ts tests/enrollment-policy.test.ts && npm run test:python",
+    "test:python": "node scripts/test-python.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate:artifact": "node scripts/validate-artifact.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "db:generate": "drizzle-kit generate",
+    "db:local:init": "wrangler d1 migrations apply DB --local --persist-to .wrangler/state/v3 --config wrangler.local.jsonc",
+    "db:local:query": "wrangler d1 execute DB --local --persist-to .wrangler/state/v3 --config wrangler.local.jsonc --command",
+    "sample:vista": "node scripts/vista-local-sample.mjs",
+    "security:audit": "node scripts/security-audit.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.53.0",
+    "@cloudflare/workers-types": "5.20260818.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.34",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "react-server-dom-webpack": "19.2.8",
+    "tailwindcss": "4.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.6",
+    "vite": "8.2.1",
+    "wrangler": "4.124.0"
+  },
+  "type": "module",
+  "displayName": "Verico"
+}
